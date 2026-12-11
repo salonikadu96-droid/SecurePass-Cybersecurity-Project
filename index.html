@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SecurePass password strength checker and secure password generator.">
+  <title>SecurePass | Password Safety Toolkit</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SecurePass home"><span class="brand-icon">S</span> SecurePass</a>
+    <span class="privacy"><span class="dot"></span> Passwords stay on this device</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">PERSONAL CYBERSECURITY TOOLKIT</p>
+      <h1>Make your passwords <span>stronger.</span></h1>
+      <p class="subtitle">Check password strength and create a stronger password in seconds.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="checker-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / CHECK</p><h2 id="checker-title">Password strength checker</h2></div>
+        <span class="tag">Local check</span>
+      </div>
+      <label for="password">Enter a password to check</label>
+      <div class="password-field">
+        <input id="password" type="password" placeholder="Type a password…" autocomplete="off" spellcheck="false">
+        <button class="text-button" id="toggleVisibility" type="button">Show</button>
+      </div>
+      <div class="meter" aria-label="Password strength"><span id="meterFill"></span></div>
+      <div class="strength-row"><strong id="strengthLabel">Not checked</strong><span id="scoreText">0 / 5 checks</span></div>
+      <ul class="criteria" id="criteria">
+        <li data-rule="length">At least 12 characters</li>
+        <li data-rule="upper">An uppercase letter (A–Z)</li>
+        <li data-rule="lower">A lowercase letter (a–z)</li>
+        <li data-rule="number">A number (0–9)</li>
+        <li data-rule="symbol">A special character (!@#$…)</li>
+      </ul>
+      <p class="hint" id="feedback" aria-live="polite">Your password is checked in your browser and is not saved or sent anywhere.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="generator-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 / GENERATE</p><h2 id="generator-title">Create a strong password</h2></div>
+        <span class="tag">Secure random</span>
+      </div>
+      <label for="length">Password length: <strong id="lengthValue">16</strong></label>
+      <input class="range" id="length" type="range" min="12" max="32" value="16">
+      <div class="options">
+        <label><input type="checkbox" id="includeUpper" checked> Uppercase</label>
+        <label><input type="checkbox" id="includeLower" checked> Lowercase</label>
+        <label><input type="checkbox" id="includeNumbers" checked> Numbers</label>
+        <label><input type="checkbox" id="includeSymbols" checked> Symbols</label>
+      </div>
+      <button class="primary-button" id="generate" type="button">Generate password</button>
+      <div class="generated-wrap">
+        <output id="generated" aria-live="polite">Your password will appear here</output>
+        <button class="copy-button" id="copy" type="button" disabled>Copy</button>
+      </div>
+      <p class="hint" id="copyStatus" aria-live="polite">Use a unique password for every account.</p>
+    </section>
+
+    <section class="notice">
+      <strong>Security note</strong>
+      <p>This educational tool performs checks locally in your browser. It does not store, transmit, or verify passwords against real account databases. Do not enter a password that you currently use for an important account.</p>
+    </section>
+  </main>
+  <footer>SecurePass · Cybersecurity Capstone Project · Educational use</footer>
+  <script src="script.js"></script>
+</body>
+</html>
